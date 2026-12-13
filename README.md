@@ -10,6 +10,8 @@
 
 이 프로젝트는 개인적인 영화 취향과 감상 경험을 하나의 웹사이트에 기록하고, HTML, CSS, JavaScript를 활용해 직접 기획하고 구현한 웹 포트폴리오입니다.
 
+**배포 사이트:** https://kululu81.github.io/1-1/
+
 ## 2. 주요 기능
 
 ### 🏠 Home & My Story
@@ -46,6 +48,7 @@
 | JSON | 영화 정보 및 감상 기록 데이터 관리 |
 | Git | 소스 코드 버전 관리 |
 | GitHub | 프로젝트 저장 및 공유 |
+| GitHub Pages | 웹사이트 배포 |
 
 ## 4. 프로젝트 구조
 
@@ -92,10 +95,12 @@ git clone https://github.com/kululu81/1-1.git
 - JavaScript를 활용한 DOM 조작과 이벤트 처리
 - JSON 데이터를 활용한 콘텐츠 관리
 - Git과 GitHub를 활용한 버전 관리 및 프로젝트 공유
+- GitHub Pages를 활용한 웹사이트 배포
 
-## 7. 프로젝트 저장소
+## 7. 프로젝트 링크
 
-- GitHub: https://github.com/kululu81/1-1
+- **배포 사이트:** https://kululu81.github.io/1-1/
+- **GitHub 저장소:** https://github.com/kululu81/1-1
 
 ---
 
