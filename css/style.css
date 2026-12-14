@@ -2605,3 +2605,14 @@ header.is-scrolled {
         transition: none;
     }
 }
+
+
+/* 모바일에서는 섹션을 항상 표시 */
+@media (max-width: 768px) {
+    .reveal-section,
+    .reveal-section.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
