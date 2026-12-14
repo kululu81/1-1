@@ -344,46 +344,54 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
 
-    /* =================================
-       8. 카드 뒷면 생성
-    ================================= */
+    
+/* =================================
+   8. 카드 뒷면 생성
+================================= */
 
-    function createCardBack(movie) {
+function createCardBack(movie) {
 
-        const back = createElement(
-            "div",
-            "movie-card-back"
-        );
+    const back = createElement(
+        "div",
+        "movie-card-back"
+    );
 
-        const libraryCard = createElement(
-            "div",
-            "library-card"
-        );
+    const libraryCard = createElement(
+        "div",
+        "library-card"
+    );
 
-        const top = createElement(
-            "div",
-            "library-card-top"
-        );
+    const top = createElement(
+        "div",
+        "library-card-top"
+    );
 
-        top.appendChild(
-            createElement(
-                "span",
-                "library-card-label",
-                movie.isLifeMovie === true
-                    ? "LIFE MOVIE"
+    top.appendChild(
+        createElement(
+            "span",
+            "library-card-label",
+            movie.isLifeMovie === true
+                ? "LIFE MOVIE"
+                : movie.status === "upcoming"
+                    ? "ALL-IN-ONE CINEMA"
                     : "MOVIE RECORD"
-            )
-        );
+        )
+    );
 
-        top.appendChild(
-            createElement(
-                "span",
-                "library-card-number",
-                "NO. " + String(movie.id).toUpperCase()
-            )
-        );
+    top.appendChild(
+        createElement(
+            "span",
+            "library-card-number",
+            "NO. " + String(movie.id).toUpperCase()
+        )
+    );
 
-        libraryCard.appendChild(top);
+    libraryCard.appendChild(top);
+
+    const review = reviews[movie.id] || {};
+
+    // 인생영화
+    if (movie.isLifeMovie === true) {
 
         libraryCard.appendChild(
             createElement(
@@ -393,19 +401,54 @@ document.addEventListener("DOMContentLoaded", async () => {
             )
         );
 
-        const review = reviews[movie.id] || {};
+        libraryCard.appendChild(
+            createElement(
+                "p",
+                "library-card-note",
+                "영화가 남긴 기록"
+            )
+        );
 
-        // 감상 예정작
-        if (movie.status === "upcoming") {
+        libraryCard.appendChild(
+            createRatingDisplay(review.rating)
+        );
 
+        if (review.shortReview) {
             libraryCard.appendChild(
-                createElement(
-                    "p",
-                    "library-card-note",
-                    "앞으로 만날 영화"
+                createReviewText(
+                    "한줄평",
+                    review.shortReview
                 )
             );
+        }
 
+        if (review.longReview) {
+            libraryCard.appendChild(
+                createReviewText(
+                    "나의 영화 이야기",
+                    review.longReview
+                )
+            );
+        }
+    }
+
+    // 감상 완료 일반 영화
+    else if (movie.status === "watched") {
+
+        if (review.shortReview) {
+            libraryCard.appendChild(
+                createReviewText(
+                    "한줄평",
+                    review.shortReview
+                )
+            );
+        }
+    }
+
+    // 감상 예정 영화
+    else if (movie.status === "upcoming") {
+
+        if (review.expectation) {
             libraryCard.appendChild(
                 createReviewText(
                     "기대평",
@@ -413,55 +456,21 @@ document.addEventListener("DOMContentLoaded", async () => {
                 )
             );
         }
-
-        // 감상한 영화
-        if (movie.status === "watched") {
-
-            libraryCard.appendChild(
-                createElement(
-                    "p",
-                    "library-card-note",
-                    "영화가 남긴 기록"
-                )
-            );
-
-            // 별점
-            libraryCard.appendChild(
-                createRatingDisplay(review.rating)
-            );
-
-            // 한줄평
-            libraryCard.appendChild(
-                createReviewText(
-                    "한줄평",
-                    review.shortReview
-                )
-            );
-
-            // 인생영화에만 긴 감상평 추가
-            if (movie.isLifeMovie === true) {
-
-                libraryCard.appendChild(
-                    createReviewText(
-                        "나의 영화 이야기",
-                        review.longReview
-                    )
-                );
-            }
-        }
-
-        libraryCard.appendChild(
-            createElement(
-                "p",
-                "library-card-footer",
-                "MY MOVIE ARCHIVE"
-            )
-        );
-
-        back.appendChild(libraryCard);
-
-        return back;
     }
+
+    libraryCard.appendChild(
+        createElement(
+            "p",
+            "library-card-footer",
+            "MY MOVIE ARCHIVE"
+        )
+    );
+
+    back.appendChild(libraryCard);
+
+    return back;
+}
+
 
 
     /* =================================
@@ -811,6 +820,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+
 /* =================================
    Contact Form Validation
 ================================= */
@@ -834,6 +844,23 @@ document.addEventListener("DOMContentLoaded", () => {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     };
 
+    // 입력을 시작하면 해당 항목의 오류 메시지 제거
+    nameInput.addEventListener("input", () => {
+        nameError.textContent = "";
+        formSuccess.textContent = "";
+    });
+
+    emailInput.addEventListener("input", () => {
+        emailError.textContent = "";
+        formSuccess.textContent = "";
+    });
+
+    messageInput.addEventListener("input", () => {
+        messageError.textContent = "";
+        formSuccess.textContent = "";
+    });
+
+    // 제출 시 입력값 검증
     contactForm.addEventListener("submit", (event) => {
 
         event.preventDefault();
@@ -877,6 +904,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
 
 
 /* =================================
@@ -954,7 +982,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
         }, {
-            threshold: 0
+            threshold: 0.2
         });
 
         sections.forEach(section => {

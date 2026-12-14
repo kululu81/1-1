@@ -107,3 +107,14 @@ git clone https://github.com/kululu81/1-1.git
 **My Movie Archive**
 
 *A personal space for movies, memories, and stories.*
+
+## 8. 화면 미리보기
+
+### PC 화면
+![PC 화면](images/desktop.png)
+
+### 모바일 화면
+![모바일 화면](images/mobile.png)
+
+### 다크 모드
+![다크 모드](images/dark-mode.png)
