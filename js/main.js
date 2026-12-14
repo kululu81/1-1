@@ -4,64 +4,87 @@
    JSON 기반 공개 영화 아카이브
 ================================= */
 
+/* =================================
+   Application State
+================================= */
+
+const STATE = {
+    menuOpen: false,
+    theme: localStorage.getItem("theme") || "light",
+    movies: [],
+    reviews: {},
+    projectsStatus: "idle",
+    contactFormValid: false
+};
+
 document.addEventListener("DOMContentLoaded", async () => {
 
-    // 모바일 햄버거 메뉴
+        // 모바일 햄버거 메뉴
     const menuToggle = document.querySelector("#menu-toggle");
     const mainNav = document.querySelector("#main-nav");
 
     if (menuToggle && mainNav) {
 
         menuToggle.addEventListener("click", () => {
-            const isOpen = mainNav.classList.toggle("is-open");
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
+            STATE.menuOpen = !STATE.menuOpen;
+
+            mainNav.classList.toggle("is-open", STATE.menuOpen);
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                STATE.menuOpen
+            );
+
             menuToggle.setAttribute(
                 "aria-label",
-                isOpen ? "메뉴 닫기" : "메뉴 열기"
+                STATE.menuOpen ? "메뉴 닫기" : "메뉴 열기"
             );
         });
 
         // 메뉴 항목을 누르면 모바일 메뉴 닫기
         mainNav.querySelectorAll("a").forEach((link) => {
             link.addEventListener("click", () => {
+
+                STATE.menuOpen = false;
+
                 mainNav.classList.remove("is-open");
+
                 menuToggle.setAttribute("aria-expanded", "false");
                 menuToggle.setAttribute("aria-label", "메뉴 열기");
             });
         });
     }
 
-    // 다크 모드 전환
+        // 다크 모드 전환
     const themeToggle = document.querySelector("#theme-toggle");
     const themeIcon = document.querySelector(".theme-icon");
 
     if (themeToggle && themeIcon) {
 
-        // 저장된 테마 불러오기
-        const savedTheme = localStorage.getItem("theme");
-
-        if (savedTheme === "dark") {
+        // STATE에 저장된 테마 적용
+        if (STATE.theme === "dark") {
             document.documentElement.setAttribute("data-theme", "dark");
             themeIcon.textContent = "☀";
             themeToggle.setAttribute("aria-pressed", "true");
         }
 
         themeToggle.addEventListener("click", () => {
-            const isDark =
-                document.documentElement.getAttribute("data-theme") === "dark";
 
-            if (isDark) {
-                document.documentElement.removeAttribute("data-theme");
-                localStorage.setItem("theme", "light");
-                themeIcon.textContent = "☾";
-                themeToggle.setAttribute("aria-pressed", "false");
-            } else {
+            STATE.theme =
+                STATE.theme === "dark" ? "light" : "dark";
+
+            if (STATE.theme === "dark") {
                 document.documentElement.setAttribute("data-theme", "dark");
-                localStorage.setItem("theme", "dark");
                 themeIcon.textContent = "☀";
                 themeToggle.setAttribute("aria-pressed", "true");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+                themeIcon.textContent = "☾";
+                themeToggle.setAttribute("aria-pressed", "false");
             }
+
+            localStorage.setItem("theme", STATE.theme);
         });
     }
 
@@ -89,8 +112,8 @@ document.addEventListener("DOMContentLoaded", async () => {
        2. JSON 데이터 불러오기
     ================================= */
 
-    let movies = [];
-    let reviews = {};
+    let movies = STATE.movies;
+    let reviews = STATE.reviews;
 
     const lifeGallery = document.getElementById("life-gallery");
 
@@ -110,6 +133,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         movies = await moviesResponse.json();
         reviews = await reviewsResponse.json();
+
+        STATE.movies = movies;
+        STATE.reviews = reviews;
 
         if (!Array.isArray(movies)) {
             throw new Error("영화 목록의 JSON 구조가 올바르지 않습니다.");
@@ -728,6 +754,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // GitHub 저장소 불러오기
     const loadProjects = async () => {
 
+        STATE.projectsStatus = "loading";
+
         projectsStatus.textContent = "GitHub 프로젝트를 불러오는 중입니다.";
         projectsGallery.innerHTML = "";
         projectsRetry.hidden = true;
@@ -757,10 +785,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const projects = repositories.filter((repo) => !repo.fork);
 
             if (projects.length === 0) {
-                projectsStatus.textContent =
-                    "아직 표시할 공개 프로젝트가 없습니다.";
-                return;
-            }
+    STATE.projectsStatus = "success";
+
+    projectsStatus.textContent =
+        "아직 표시할 공개 프로젝트가 없습니다.";
+
+    return;
+}
 
             projectsGallery.innerHTML = projects.map((repo) => {
 
@@ -796,12 +827,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     </article>
                 `;
             }).join("");
-
+            STATE.projectsStatus = "success";
             projectsStatus.textContent =
                 `총 ${projects.length}개의 프로젝트를 불러왔습니다.`;
 
         } catch (error) {
-
+            STATE.projectsStatus = "error";
             console.error("GitHub API 오류:", error);
 
             projectsStatus.textContent =
@@ -875,6 +906,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const message = messageInput.value.trim();
 
         let isValid = true;
+        STATE.contactFormValid = false;
 
         if (name === "") {
             nameError.textContent = "이름을 입력해 주세요.";
@@ -894,12 +926,14 @@ document.addEventListener("DOMContentLoaded", () => {
             isValid = false;
         }
 
-        if (isValid) {
-            formSuccess.textContent =
-                "메시지가 정상적으로 접수되었습니다.";
+        STATE.contactFormValid = isValid;
 
-            contactForm.reset();
-        }
+if (STATE.contactFormValid) {
+    formSuccess.textContent =
+        "메시지가 정상적으로 접수되었습니다.";
+
+    contactForm.reset();
+}
 
     });
 
