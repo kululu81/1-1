@@ -909,8 +909,8 @@ nav a:hover {
 ================================= */
 
 .community-invite {
-    margin-top: 30px;
-    padding: 20px 18px;
+    margin-top: 45px;
+    padding: 30px 18px;
 
     border: 1px solid var(--color-line);
     background: var(--color-white);
@@ -2193,59 +2193,4 @@ footer p {
 
 .membership-current {
     text-align: center;
-}
-
-/* =================================
-   하단 4개 섹션 중앙정렬 최종 보정
-================================= */
-
-/* 섹션 제목과 설명 */
-#contact .section-label,
-#contact h2,
-#contact .contact-intro,
-#projects .section-label,
-#projects h2,
-#projects > p,
-#skills .section-label,
-#skills h2,
-#skills > p,
-.cinema-membership .section-label,
-.cinema-membership h2,
-.cinema-membership .membership-intro,
-.cinema-membership .membership-message {
-    text-align: center;
-}
-
-/* 펼침 안내 */
-#contact .contact-disclosure > summary,
-#projects details > summary,
-#skills details > summary {
-    text-align: center;
-}
-
-/* 멤버십 정보 */
-.cinema-membership .membership-current {
-    text-align: center;
-}
-
-/* 하단 섹션 위쪽 간격 통일 */
-
-#contact,
-#projects,
-#skills {
-    padding-top: 35px;
-}
-
-@media (min-width: 769px) {
-
-    #contact,
-    #projects,
-    #skills {
-        padding-top: 35px;
-    }
-
-    .cinema-membership {
-        margin-top: 90px;
-        padding-top: 0;
-    }
 }
