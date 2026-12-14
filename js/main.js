@@ -6,6 +6,66 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
 
+    // 모바일 햄버거 메뉴
+    const menuToggle = document.querySelector("#menu-toggle");
+    const mainNav = document.querySelector("#main-nav");
+
+    if (menuToggle && mainNav) {
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = mainNav.classList.toggle("is-open");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "메뉴 닫기" : "메뉴 열기"
+            );
+        });
+
+        // 메뉴 항목을 누르면 모바일 메뉴 닫기
+        mainNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                mainNav.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "메뉴 열기");
+            });
+        });
+    }
+
+    // 다크 모드 전환
+    const themeToggle = document.querySelector("#theme-toggle");
+    const themeIcon = document.querySelector(".theme-icon");
+
+    if (themeToggle && themeIcon) {
+
+        // 저장된 테마 불러오기
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+            themeIcon.textContent = "☀";
+            themeToggle.setAttribute("aria-pressed", "true");
+        }
+
+        themeToggle.addEventListener("click", () => {
+            const isDark =
+                document.documentElement.getAttribute("data-theme") === "dark";
+
+            if (isDark) {
+                document.documentElement.removeAttribute("data-theme");
+                localStorage.setItem("theme", "light");
+                themeIcon.textContent = "☾";
+                themeToggle.setAttribute("aria-pressed", "false");
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                localStorage.setItem("theme", "dark");
+                themeIcon.textContent = "☀";
+                themeToggle.setAttribute("aria-pressed", "true");
+            }
+        });
+    }
+
+
     /* =================================
        1. 공통 요소 생성 함수
     ================================= */
@@ -622,3 +682,294 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
 
 });
+
+
+// =================================
+// GitHub Projects API
+// =================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const projectsGallery = document.querySelector("#projects-gallery");
+    const projectsStatus = document.querySelector("#projects-status");
+    const projectsRetry = document.querySelector("#projects-retry");
+
+    if (!projectsGallery || !projectsStatus || !projectsRetry) {
+        return;
+    }
+
+    const GITHUB_API_URL =
+        "https://api.github.com/users/kululu81/repos?sort=updated&per_page=100";
+
+    // HTML에 안전하게 표시하기 위한 처리
+    const escapeHTML = (value) => {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[char];
+        });
+    };
+
+    // GitHub 저장소 불러오기
+    const loadProjects = async () => {
+
+        projectsStatus.textContent = "GitHub 프로젝트를 불러오는 중입니다.";
+        projectsGallery.innerHTML = "";
+        projectsRetry.hidden = true;
+
+        try {
+
+            const response = await fetch(GITHUB_API_URL);
+
+            if (response.status === 403) {
+                throw new Error(
+                    "GitHub API 요청 한도를 초과했습니다. 잠시 후 다시 시도해 주세요."
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    `GitHub 정보를 불러오지 못했습니다. (오류 코드: ${response.status})`
+                );
+            }
+
+            const repositories = await response.json();
+
+            if (!Array.isArray(repositories)) {
+                throw new Error("GitHub 응답 형식이 올바르지 않습니다.");
+            }
+
+            const projects = repositories.filter((repo) => !repo.fork);
+
+            if (projects.length === 0) {
+                projectsStatus.textContent =
+                    "아직 표시할 공개 프로젝트가 없습니다.";
+                return;
+            }
+
+            projectsGallery.innerHTML = projects.map((repo) => {
+
+                const name = escapeHTML(repo.name);
+                const description = escapeHTML(
+                    repo.description || "프로젝트 설명이 등록되지 않았습니다."
+                );
+                const language = escapeHTML(repo.language || "언어 정보 없음");
+                const stars = escapeHTML(repo.stargazers_count);
+                const url = escapeHTML(repo.html_url);
+
+                return `
+                    <article class="project-card">
+
+                        <h3>${name}</h3>
+
+                        <p>${description}</p>
+
+                        <div class="project-card-meta">
+                            <span>${language}</span>
+                            <span>★ ${stars}</span>
+                        </div>
+
+                        <a
+                            href="${url}"
+                            class="project-card-link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            VIEW PROJECT →
+                        </a>
+
+                    </article>
+                `;
+            }).join("");
+
+            projectsStatus.textContent =
+                `총 ${projects.length}개의 프로젝트를 불러왔습니다.`;
+
+        } catch (error) {
+
+            console.error("GitHub API 오류:", error);
+
+            projectsStatus.textContent =
+                error.message || "프로젝트를 불러오는 중 문제가 발생했습니다.";
+
+            projectsRetry.hidden = false;
+        }
+    };
+
+    // 재시도 버튼
+    projectsRetry.addEventListener("click", loadProjects);
+
+    // 첫 화면에서 자동 실행
+    loadProjects();
+
+});
+
+
+/* =================================
+   Contact Form Validation
+================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const contactForm = document.querySelector("#contact-form");
+
+    if (!contactForm) return;
+
+    const nameInput = document.querySelector("#contact-name");
+    const emailInput = document.querySelector("#contact-email");
+    const messageInput = document.querySelector("#contact-message");
+
+    const nameError = document.querySelector("#name-error");
+    const emailError = document.querySelector("#email-error");
+    const messageError = document.querySelector("#message-error");
+    const formSuccess = document.querySelector("#form-success");
+
+    const validateEmail = (email) => {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    };
+
+    contactForm.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        nameError.textContent = "";
+        emailError.textContent = "";
+        messageError.textContent = "";
+        formSuccess.textContent = "";
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const message = messageInput.value.trim();
+
+        let isValid = true;
+
+        if (name === "") {
+            nameError.textContent = "이름을 입력해 주세요.";
+            isValid = false;
+        }
+
+        if (email === "") {
+            emailError.textContent = "이메일을 입력해 주세요.";
+            isValid = false;
+        } else if (!validateEmail(email)) {
+            emailError.textContent = "올바른 이메일 형식으로 입력해 주세요.";
+            isValid = false;
+        }
+
+        if (message === "") {
+            messageError.textContent = "메시지를 입력해 주세요.";
+            isValid = false;
+        }
+
+        if (isValid) {
+            formSuccess.textContent =
+                "메시지가 정상적으로 접수되었습니다.";
+
+            contactForm.reset();
+        }
+
+    });
+
+});
+
+
+/* =================================
+   Scroll Effects
+================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const header = document.querySelector("header");
+    const scrollTopButton = document.querySelector("#scroll-top");
+
+    // 스크롤 위치에 따른 화면 변화
+    const handleScroll = () => {
+
+        const scrollPosition = window.scrollY;
+
+        // 60px 이상 내려가면 헤더 그림자 표시
+        if (header) {
+            header.classList.toggle(
+                "is-scrolled",
+                scrollPosition > 60
+            );
+        }
+
+        // 300px 이상 내려가면 위로 가기 버튼 표시
+        if (scrollTopButton) {
+            scrollTopButton.classList.toggle(
+                "is-visible",
+                scrollPosition > 300
+            );
+        }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    // 위로 가기 버튼 클릭
+    if (scrollTopButton) {
+        scrollTopButton.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+    // 페이지가 처음 열릴 때 현재 스크롤 위치 확인
+    handleScroll();
+
+});
+
+
+/* =================================
+   Section Reveal Observer
+================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = document.querySelectorAll("main section");
+
+    // 브라우저가 IntersectionObserver를 지원하는지 확인
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver((entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    // 한 번 나타난 섹션은 다시 관찰하지 않음
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.2
+        });
+
+        sections.forEach(section => {
+            section.classList.add("reveal-section");
+            observer.observe(section);
+        });
+
+    } else {
+
+        // 지원하지 않는 브라우저에서는 모든 섹션 표시
+        sections.forEach(section => {
+            section.classList.add("is-visible");
+        });
+
+    }
+
+});
+

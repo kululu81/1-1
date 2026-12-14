@@ -13,19 +13,48 @@
 
 <body>
 
-    <!-- 상단 메뉴 -->
-    <header>
-        <h1>My Movie Archive</h1>
+    
+<!-- 상단 메뉴 -->
+<header>
+    <h1>My Movie Archive</h1>
 
-        <nav>
-            <a href="#home">HOME</a>
-            <a href="#story">MY STORY</a>
-            <a href="#archive">MOVIE ARCHIVE</a>
-            <a href="#experience">CINEMA EXPERIENCE</a>
-            <a href="#community">COMMUNITY</a>
-            <a href="#contact">CONTACT</a>
-        </nav>
-    </header>
+    <div class="header-controls">
+
+        <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="다크 모드 전환"
+            aria-pressed="false"
+        >
+            <span class="theme-icon">☾</span>
+        </button>
+
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="메뉴 열기"
+            aria-expanded="false"
+            aria-controls="main-nav"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+    <nav id="main-nav">
+        <a href="#home">HOME</a>
+        <a href="#story">MY STORY</a>
+        <a href="#archive">MOVIE ARCHIVE</a>
+        <a href="#experience">CINEMA EXPERIENCE</a>
+        <a href="#community">COMMUNITY</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
 
 
     <main>
@@ -494,15 +523,129 @@
         </section>
 
 
+        
+        
         <!-- CONTACT -->
         <section id="contact">
+
             <p class="section-label">GET IN TOUCH</p>
 
             <h2>Contact</h2>
 
-            <p>
+            <p class="contact-intro">
                 영화에 대한 이야기와 기록을 함께 나누고 싶습니다.
             </p>
+
+            <details class="contact-disclosure">
+
+                <summary>
+                    <span>메시지 남기기</span>
+                    <span class="contact-toggle-icon" aria-hidden="true">＋</span>
+                </summary>
+
+                <form id="contact-form" class="contact-form" novalidate>
+
+                    <div class="form-group">
+                        <label for="contact-name">이름</label>
+                        <input
+                            type="text"
+                            id="contact-name"
+                            name="name"
+                            placeholder="이름을 입력해 주세요."
+                            required
+                        >
+                        <p class="form-error" id="name-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-email">이메일</label>
+                        <input
+                            type="email"
+                            id="contact-email"
+                            name="email"
+                            placeholder="이메일 주소를 입력해 주세요."
+                            required
+                        >
+                        <p class="form-error" id="email-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-message">메시지</label>
+                        <textarea
+                            id="contact-message"
+                            name="message"
+                            rows="5"
+                            placeholder="전하고 싶은 이야기를 적어 주세요."
+                            required
+                        ></textarea>
+                        <p class="form-error" id="message-error"></p>
+                    </div>
+
+                    <button type="submit" class="contact-submit">
+                        메시지 보내기
+                    </button>
+
+                    <p
+                        id="form-success"
+                        class="form-success"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </details>
+
+        </section>
+
+        
+        <!-- PROJECTS -->
+        <section id="projects">
+
+            <p class="section-label">MY DEVELOPMENT JOURNEY</p>
+
+            <h2>Projects</h2>
+
+            <p class="projects-intro">
+                GitHub에 기록한 개발 프로젝트와 학습 과정을 소개합니다.
+            </p>
+
+            <details class="projects-disclosure">
+
+                <summary>
+                    <span>GitHub 프로젝트 살펴보기</span>
+                    <span class="projects-toggle-icon" aria-hidden="true">＋</span>
+                </summary>
+
+                <div class="projects-content">
+
+                    <p
+                        id="projects-status"
+                        class="projects-status"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        GitHub 프로젝트를 불러오는 중입니다.
+                    </p>
+
+                    <div
+                        id="projects-gallery"
+                        class="projects-gallery"
+                    ></div>
+
+                    <button
+                        type="button"
+                        id="projects-retry"
+                        class="projects-retry"
+                        hidden
+                    >
+                        다시 불러오기
+                    </button>
+
+                </div>
+
+            </details>
+
         </section>
 
 
@@ -584,10 +727,6 @@
                     </div>
                 </div>
 
-                <p class="membership-experience">
-                    IMAX · 4DX · SCREENX · 2D
-                </p>
-
                 <p class="membership-message">
                     나의 영화 생활은 계속된다. 언젠가 SVIP가 되는 그날까지.
                 </p>
@@ -604,6 +743,18 @@
         <p>My Movie Archive © 2026</p>
         <p>Films are memories.</p>
     </footer>
+
+
+    <!-- SCROLL TO TOP -->
+    <button
+        type="button"
+        id="scroll-top"
+        class="scroll-top"
+        aria-label="맨 위로 이동"
+    >
+        ↑
+    </button>
+
 
 </body>
 </html>
