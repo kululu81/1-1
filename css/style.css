@@ -962,7 +962,7 @@ nav a:hover {
 ================================= */
 
 #contact {
-    background: var(--color-white);
+    background: var(--color-paper);
 }
 
 .contact-form {
@@ -1116,7 +1116,7 @@ nav a:hover {
 ================================= */
 
 #skills {
-    background: var(--color-white);
+    background: var(--color-paper);
 }
 
 .skills-content {
@@ -2135,4 +2135,62 @@ footer p {
         transform: none;
         transition: none;
     }
+}
+
+/* =================================
+   하단 주요 섹션 제목 중앙정렬
+================================= */
+
+#contact > .section-label,
+#contact > h2,
+#contact > h2 + p,
+
+#projects > .section-label,
+#projects > h2,
+#projects > h2 + p,
+
+#skills > .section-label,
+#skills > h2,
+#skills > h2 + p,
+
+#membership > .section-label,
+#membership > h2,
+#membership > h2 + p {
+    text-align: center;
+}
+
+/* Contact 안내 영역 중앙정렬 */
+
+#contact .contact-intro,
+#contact .contact-disclosure {
+    text-align: center;
+}
+
+/* Projects 안내 영역 중앙정렬 */
+
+#projects details > summary {
+    text-align: center;
+}
+
+/* Skills 안내 영역 중앙정렬 */
+
+#skills details > summary {
+    text-align: center;
+}
+
+/* CGV Membership 중앙정렬 */
+
+.cinema-membership {
+    text-align: center;
+}
+
+.cinema-membership > .section-label,
+.cinema-membership > h2,
+.cinema-membership > .membership-intro,
+.cinema-membership > .membership-message {
+    text-align: center;
+}
+
+.membership-current {
+    text-align: center;
 }
