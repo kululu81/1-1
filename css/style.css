@@ -560,15 +560,19 @@ nav a:hover {
     cursor: pointer;
 }
 
-.movie-card-image {
+.movie-flip-trigger img {
     display: block;
     width: 100%;
-    height: 100%;
-
-    flex: 1;
     min-height: 0;
 
+    flex: 1 1 auto;
+
+    aspect-ratio: 2 / 3;
     object-fit: cover;
+
+    background: #e5ded2;
+
+    transition: filter 0.3s ease;
 }
 
 .movie-card-caption {
@@ -602,100 +606,171 @@ nav a:hover {
 }
 
 .poster-rating {
+    display: block;
+    width: 100%;
     color: var(--color-brown);
     font-size: 14px;
     letter-spacing: 1px;
+    text-align: center;
 }
 
 
+
 /* =================================
-   8. 영화 카드 뒷면
+   영화 카드 뒷면
 ================================= */
 
 .movie-card-back {
     z-index: 1;
 
-    padding: 18px 13px;
-
-    border: 1px solid var(--color-line);
-    background: var(--color-white);
+    display: flex;
+    padding: 9px;
 
     transform: rotateY(180deg);
+
+    border: 1px solid #b9a58d;
+
+    background:
+        linear-gradient(
+            rgba(255, 253, 248, 0.88),
+            rgba(255, 253, 248, 0.88)
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 5px,
+            rgba(128, 102, 79, 0.07) 6px
+        );
+
+    cursor: pointer;
 }
 
+/* 오래된 사진 카드 */
+
 .library-card {
+    position: relative;
+
     display: flex;
     width: 100%;
     height: 100%;
+    min-height: 0;
+
     flex-direction: column;
-    justify-content: space-between;
+    padding: 22px 18px 16px;
 
-    padding: 18px 12px 13px;
+    border: 1px solid #b9a58d;
+    outline: 1px solid rgba(185, 165, 141, 0.45);
+    outline-offset: -7px;
 
-    background: var(--color-white);
-    color: var(--color-text);
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(128, 102, 79, 0.025) 0,
+            rgba(128, 102, 79, 0.025) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        #f4eedf;
+
+    color: #51483d;
+
+    overflow-y: auto;
 }
 
 .library-card-top {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 5px;
 
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 10px;
+    border-bottom: 1px solid #c9b9a4;
 }
 
 .library-card-label,
-.library-card-number {
-    color: var(--color-muted);
-    font-size: 8px;
-    letter-spacing: 1px;
-}
-
-.library-card-content {
-    flex: 1;
-    padding-top: 15px;
+.library-card-number,
+.library-card-footer {
+    color: #8b735c;
+    font-size: 9px;
+    letter-spacing: 1.2px;
 }
 
 .library-card-title {
-    margin: 0 0 12px;
+    margin: 18px 0 5px;
 
-    color: var(--color-navy);
+    color: #51483d;
     font-family: var(--font-serif);
-    font-size: 17px;
-    font-weight: 400;
+    font-size: 21px;
     line-height: 1.4;
+
+    text-align: center;
 }
 
-.library-card-meta {
+.library-card-note {
+    margin: 0 0 14px;
+
+    color: #8b7c6b;
+    font-family: var(--font-serif);
+    font-size: 11px;
+
+    text-align: center;
+}
+
+/* 뒷면 별점 */
+
+.public-rating {
     margin: 0 0 12px;
 
-    color: var(--color-muted);
-    font-size: 10px;
-    line-height: 1.7;
+    color: #a8793f;
+    font-size: 19px;
+    letter-spacing: 3px;
+
+    text-align: center;
+}
+
+.public-rating.rating-empty {
+    color: #c9bdad;
+}
+
+/* 뒷면 감상평 */
+
+.public-review-item {
+    margin-top: 12px;
+}
+
+.public-review-title {
+    margin: 0 0 5px;
+
+    color: #80664f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .public-review-text {
     margin: 0;
 
-    color: var(--color-text);
-    font-size: 11px;
+    color: #51483d;
+    font-size: 12px;
     line-height: 1.8;
-    word-break: keep-all;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.library-card-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.public-review-empty {
+    margin: 0;
 
-    padding-top: 10px;
-    border-top: 1px solid var(--color-line);
+    color: #a99b89;
+    font-size: 11px;
+    line-height: 1.7;
 }
 
-.library-card-bottom span {
-    color: var(--color-muted);
-    font-size: 9px;
+.library-card-footer {
+    margin-top: auto;
+    padding-top: 12px;
+
+    text-align: center;
 }
 
 
@@ -962,7 +1037,7 @@ nav a:hover {
 ================================= */
 
 #contact {
-    background: var(--color-paper);
+    background: var(--color-white);
 }
 
 .contact-form {
@@ -1116,7 +1191,7 @@ nav a:hover {
 ================================= */
 
 #skills {
-    background: var(--color-paper);
+    background: var(--color-white);
 }
 
 .skills-content {
@@ -1159,10 +1234,12 @@ nav a:hover {
 
 #membership {
     background: var(--color-paper);
+    text-align: center;
 }
 
 .cinema-membership {
     padding-top: 30px;
+    text-align: center;
 }
 
 .membership-grades {
@@ -1703,7 +1780,7 @@ footer p {
    24. 데스크톱
 ================================= */
 
-@media (min-width: 769px) {
+@media (min-width: 1024px) {
 
     section {
         padding: 85px max(7vw, 28px);
@@ -2138,59 +2215,109 @@ footer p {
 }
 
 /* =================================
-   하단 주요 섹션 제목 중앙정렬
+   영화 포스터 제목 및 별점 정렬
+================================= */
+
+.movie-card-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+}
+
+.movie-card-title {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.poster-rating {
+    display: block;
+    width: 100%;
+    margin: 0;
+    color: var(--color-brown);
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.movie-card-caption .movie-card-title {
+    width: 100%;
+    text-align: center !important;
+}
+
+.movie-card-caption .poster-rating {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* =================================
+   Contact, Projects, Skills 제목 중앙정렬
 ================================= */
 
 #contact > .section-label,
 #contact > h2,
-#contact > h2 + p,
+#contact > .contact-intro,
 
 #projects > .section-label,
 #projects > h2,
-#projects > h2 + p,
+#projects > .projects-intro,
 
 #skills > .section-label,
 #skills > h2,
-#skills > h2 + p,
-
-#membership > .section-label,
-#membership > h2,
-#membership > h2 + p {
+#skills > .skills-intro {
     text-align: center;
 }
 
-/* Contact 안내 영역 중앙정렬 */
 
-#contact .contact-intro,
-#contact .contact-disclosure {
+/* =================================
+   Contact, Projects, Skills 펼침 메뉴
+================================= */
+
+.contact-disclosure > summary,
+.projects-disclosure > summary,
+.skills-disclosure > summary {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+    padding: 12px 42px;
+
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+
+    color: var(--color-brown);
+    font-size: 13px;
     text-align: center;
+
+    list-style: none;
+    cursor: pointer;
 }
 
-/* Projects 안내 영역 중앙정렬 */
-
-#projects details > summary {
-    text-align: center;
+/* 기본 펼침 표시 제거 */
+.contact-disclosure > summary::-webkit-details-marker,
+.projects-disclosure > summary::-webkit-details-marker,
+.skills-disclosure > summary::-webkit-details-marker {
+    display: none;
 }
 
-/* Skills 안내 영역 중앙정렬 */
+/* + 아이콘은 오른쪽에 배치 */
+.contact-toggle-icon,
+.projects-toggle-icon,
+.skills-toggle-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
 
-#skills details > summary {
-    text-align: center;
-}
+    transform: translateY(-50%);
 
-/* CGV Membership 중앙정렬 */
-
-.cinema-membership {
-    text-align: center;
-}
-
-.cinema-membership > .section-label,
-.cinema-membership > h2,
-.cinema-membership > .membership-intro,
-.cinema-membership > .membership-message {
-    text-align: center;
-}
-
-.membership-current {
-    text-align: center;
+    color: var(--color-brown);
+    font-size: 20px;
+    line-height: 1;
 }

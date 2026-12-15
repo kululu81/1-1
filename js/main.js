@@ -349,14 +349,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             );
         }
 
-        // 안내 문구
-        caption.appendChild(
-            createElement(
-                "span",
-                "movie-card-hint",
-                "포스터를 눌러 기록 보기"
-            )
-        );
 
         button.appendChild(image);
         button.appendChild(caption);
