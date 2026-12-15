@@ -867,21 +867,59 @@ document.addEventListener("DOMContentLoaded", () => {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     };
 
-    // 입력을 시작하면 해당 항목의 오류 메시지 제거
-    nameInput.addEventListener("input", () => {
-        nameError.textContent = "";
-        formSuccess.textContent = "";
-    });
+    // 입력값 실시간 검증
+const validateContactField = (input, errorElement, type) => {
+    const value = input.value.trim();
 
-    emailInput.addEventListener("input", () => {
-        emailError.textContent = "";
-        formSuccess.textContent = "";
-    });
+    if (value === "") {
+        errorElement.textContent =
+            type === "name" ? "이름을 입력해 주세요."
+            : type === "email" ? "이메일을 입력해 주세요."
+            : "메시지를 입력해 주세요.";
 
-    messageInput.addEventListener("input", () => {
-        messageError.textContent = "";
-        formSuccess.textContent = "";
-    });
+        return false;
+    }
+
+    if (type === "email" && !validateEmail(value)) {
+        errorElement.textContent =
+            "올바른 이메일 형식으로 입력해 주세요.";
+
+        return false;
+    }
+
+    errorElement.textContent = "";
+    return true;
+};
+
+// 이름 입력 검사
+nameInput.addEventListener("input", () => {
+    validateContactField(nameInput, nameError, "name");
+    formSuccess.textContent = "";
+});
+
+nameInput.addEventListener("blur", () => {
+    validateContactField(nameInput, nameError, "name");
+});
+
+// 이메일 입력 검사
+emailInput.addEventListener("input", () => {
+    validateContactField(emailInput, emailError, "email");
+    formSuccess.textContent = "";
+});
+
+emailInput.addEventListener("blur", () => {
+    validateContactField(emailInput, emailError, "email");
+});
+
+// 메시지 입력 검사
+messageInput.addEventListener("input", () => {
+    validateContactField(messageInput, messageError, "message");
+    formSuccess.textContent = "";
+});
+
+messageInput.addEventListener("blur", () => {
+    validateContactField(messageInput, messageError, "message");
+});
 
     // 제출 시 입력값 검증
     contactForm.addEventListener("submit", (event) => {
