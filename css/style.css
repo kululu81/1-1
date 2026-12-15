@@ -579,6 +579,7 @@ nav a:hover {
     display: flex;
     flex: 0 0 62px;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     gap: 3px;
 
@@ -586,9 +587,12 @@ nav a:hover {
     padding: 8px 10px;
 
     background: var(--color-white);
+    text-align: center;
 }
 
 .movie-card-title {
+    display: block;
+    width: 100%;
     overflow: hidden;
 
     color: var(--color-navy);
@@ -596,6 +600,7 @@ nav a:hover {
     font-size: 13px;
     line-height: 1.4;
 
+    text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -608,6 +613,7 @@ nav a:hover {
 .poster-rating {
     display: block;
     width: 100%;
+    margin: 0;
     color: var(--color-brown);
     font-size: 14px;
     letter-spacing: 1px;
@@ -1904,15 +1910,15 @@ footer p {
     }
 
     .library-card {
-        padding: 22px 18px 16px;
+        padding: 18px 13px 14px;
     }
 
     .library-card-title {
-        font-size: 20px;
+        font-size: 17px;
     }
 
     .public-review-text {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     /* 커뮤니티 */
@@ -2213,46 +2219,6 @@ footer p {
         transition: none;
     }
 }
-
-/* =================================
-   영화 포스터 제목 및 별점 정렬
-================================= */
-
-.movie-card-caption {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    text-align: center;
-}
-
-.movie-card-title {
-    display: block;
-    width: 100%;
-    text-align: center;
-}
-
-.poster-rating {
-    display: block;
-    width: 100%;
-    margin: 0;
-    color: var(--color-brown);
-    font-size: 14px;
-    letter-spacing: 1px;
-    text-align: center;
-}
-
-.movie-card-caption .movie-card-title {
-    width: 100%;
-    text-align: center !important;
-}
-
-.movie-card-caption .poster-rating {
-    width: 100%;
-    text-align: center;
-}
-
 
 /* =================================
    Contact, Projects, Skills 제목 중앙정렬
